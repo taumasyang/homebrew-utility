@@ -8,7 +8,7 @@ cask "yaagl" do
   homepage "https://github.com/yaagl/yet-another-anime-game-launcher/"
 
   auto_updates true
-  depends_on macos: :catalina
+  depends_on :macos
 
   app "Yaagl.app"
 
