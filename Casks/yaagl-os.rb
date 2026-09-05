@@ -6,7 +6,7 @@ cask "yaagl-os" do
     depends_on macos: :sequoia
   end
   on_intel do
-    depends_on macos: :catalina
+    depends_on :macos
   end
 
   url "https://github.com/yaagl/yet-another-anime-game-launcher/releases/download/#{version}/Yaagl.OS.app.tar.gz"
