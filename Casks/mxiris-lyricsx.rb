@@ -1,18 +1,28 @@
 cask "mxiris-lyricsx" do
-  version "1.8.9,10809999"
-  sha256 "dabc2a1b1c9216c186d6b58c8594e18b971e94f3c6f82eb09083750cde5755c8"
+  on_big_sur :or_older do
+    version "1.8.9,10809999"
+    sha256 "dabc2a1b1c9216c186d6b58c8594e18b971e94f3c6f82eb09083750cde5755c8"
+
+    livecheck do
+      skip "Legacy version"
+    end
+  end
+
+  on_monterey :or_newer do
+    version "1.9.0,10900999"
+    sha256 "9c5e0c82be36645d33541186013a8f0c8abbaab5adf0af6046081e611e844de5"
+    livecheck do
+      url "https://mxiris-lyricsx-project.github.io/appcast.xml"
+      strategy :sparkle do |items|
+        items.find { |item| item.channel.nil? }&.then { |item| "#{item.short_version},#{item.version}" }
+      end
+    end
+  end
 
   url "https://github.com/MxIris-LyricsX-Project/LyricsX/releases/download/v#{version.csv.first}/LyricsX_#{version.csv.first}+#{version.csv.second}.zip"
   name "LyricsX"
   desc "Lyrics for iTunes, Spotify, Vox and Audirvana Plus"
   homepage "https://github.com/MxIris-LyricsX-Project/LyricsX"
-
-  livecheck do
-    url "https://mxiris-lyricsx-project.github.io/appcast.xml"
-    strategy :sparkle do |items|
-      items.find { |item| item.channel.nil? }&.then { |item| "#{item.short_version},#{item.version}" }
-    end
-  end
 
   auto_updates true
   conflicts_with cask: [
