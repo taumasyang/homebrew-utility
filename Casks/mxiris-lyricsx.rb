@@ -1,16 +1,20 @@
 cask "mxiris-lyricsx" do
-  on_big_sur :or_older do
-    version "1.8.9,10809999"
-    sha256 "dabc2a1b1c9216c186d6b58c8594e18b971e94f3c6f82eb09083750cde5755c8"
-
+  on_ventura :or_older do
+    on_big_sur :or_older do
+      version "1.8.9,10809999"
+      sha256 "dabc2a1b1c9216c186d6b58c8594e18b971e94f3c6f82eb09083750cde5755c8"
+    end
+    on_monterey :or_newer do
+      version "1.9.2,10902999"
+      sha256 "4235a2b5f6ccba839e15886af58b42c72b54c4992fa645a14e9eadae62d6508a"
+    end
     livecheck do
       skip "Legacy version"
     end
   end
-
-  on_monterey :or_newer do
-    version "1.9.1,10901999"
-    sha256 "75aa0b08b5c52e36ae72f14bd1a6000ff56caf5f7c62ca730dbb64d903a2b62a"
+  on_sonoma :or_newer do
+    version "1.10.0,11000999"
+    sha256 "7badb84846f646916283ab50a0620a0c4871a37d27a4e820dfa30f2b4e8eef9c"
     livecheck do
       url "https://mxiris-lyricsx-project.github.io/appcast.xml"
       strategy :sparkle do |items|
