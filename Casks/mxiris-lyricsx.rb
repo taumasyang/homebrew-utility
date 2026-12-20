@@ -13,8 +13,8 @@ cask "mxiris-lyricsx" do
     end
   end
   on_sonoma :or_newer do
-    version "1.10.0,11000999"
-    sha256 "7badb84846f646916283ab50a0620a0c4871a37d27a4e820dfa30f2b4e8eef9c"
+    version "1.11.0,11100999"
+    sha256 "610c2281ad2aa6369ab7cc55c2ec0c975c45b5355fffcfd47d59c1d52d6a4159"
     livecheck do
       url "https://mxiris-lyricsx-project.github.io/appcast.xml"
       strategy :sparkle do |items|
