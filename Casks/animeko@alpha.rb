@@ -1,12 +1,8 @@
 cask "animeko@alpha" do
-  arch arm: "aarch64", intel: "x86_64"
-  extension = on_arch_conditional arm: "dmg", intel: "zip"
+  version "6.5.0-beta01"
+  sha256 "ce13119d074a1ecfb395afcf9a8a6f696518ce637b7170135156f4ec3bc99627"
 
-  version "6.4.1"
-  sha256 arm:   "9ff2777bccbe1821149fc8b561643f5d55b5b3e52aabf05a7b02f0b113412470",
-         intel: "67f56ab442aec2a71bad5dfa0f9a8616caeafceb2312ae439621e06abe32227d"
-
-  url "https://d2.myani.org/v#{version}/ani-#{version}-macos-#{arch}.#{extension}"
+  url "https://d2.myani.org/v#{version}/ani-#{version}-macos-aarch64.dmg"
   name "Animeko"
   desc "一站式在线弹幕追番平台"
   homepage "https://animeko.org/"
@@ -20,6 +16,7 @@ cask "animeko@alpha" do
 
   auto_updates true
   conflicts_with cask: "animeko"
+  depends_on arch: :arm64
   depends_on :macos
 
   app "Ani.app"
