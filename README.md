@@ -38,3 +38,5 @@ brew install <token>
 |`yaagl-hsr-os`|[Yaagl HSR OS](https://github.com/yaagl/yet-another-anime-game-launcher/)|
 |`yaagl-zzz`|[Yaagl ZZZ](https://github.com/yaagl/yet-another-anime-game-launcher/)|
 |`yaagl-zzz-os`|[Yaagl ZZZ OS](https://github.com/yaagl/yet-another-anime-game-launcher/)|
+|`yaagl-pp`|[Yaagl PP](https://github.com/yaagl/yet-another-anime-game-launcher/)|
+|`yaagl-pp-os`|[Yaagl PP OS](https://github.com/yaagl/yet-another-anime-game-launcher/)|
