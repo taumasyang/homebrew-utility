@@ -1,6 +1,6 @@
 cask "animeko@alpha" do
-  version "6.5.0-beta01"
-  sha256 "ce13119d074a1ecfb395afcf9a8a6f696518ce637b7170135156f4ec3bc99627"
+  version "6.5.0"
+  sha256 "95e2cfd2a4785f9eecb2111052a4a1ecf8e1cf30921cb8ed06fd1580959bd605"
 
   url "https://d2.myani.org/v#{version}/ani-#{version}-macos-aarch64.dmg"
   name "Animeko"

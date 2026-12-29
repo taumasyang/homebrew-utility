@@ -2,21 +2,28 @@ cask "animeko" do
   arch arm: "aarch64", intel: "x86_64"
   extension = on_arch_conditional arm: "dmg", intel: "zip"
 
-  version "6.4.1"
-  sha256 arm:   "9ff2777bccbe1821149fc8b561643f5d55b5b3e52aabf05a7b02f0b113412470",
-         intel: "67f56ab442aec2a71bad5dfa0f9a8616caeafceb2312ae439621e06abe32227d"
+  on_arm do
+    version "6.5.0"
+    sha256 "95e2cfd2a4785f9eecb2111052a4a1ecf8e1cf30921cb8ed06fd1580959bd605"
+    livecheck do
+      url "https://danmaku-cn.myani.org/v1/updates/latest?releaseClass=stable"
+      strategy :json do |json|
+        json["version"]
+      end
+    end
+  end
+  on_intel do
+    version "6.4.1"
+    sha256 "67f56ab442aec2a71bad5dfa0f9a8616caeafceb2312ae439621e06abe32227d"
+    livecheck do
+      skip
+    end
+  end
 
   url "https://d2.myani.org/v#{version}/ani-#{version}-macos-#{arch}.#{extension}"
   name "Animeko"
   desc "一站式在线弹幕追番平台"
   homepage "https://animeko.org/"
-
-  livecheck do
-    url "https://danmaku-cn.myani.org/v1/updates/latest?releaseClass=stable"
-    strategy :json do |json|
-      json["version"]
-    end
-  end
 
   auto_updates true
   conflicts_with cask: "animeko@alpha"
