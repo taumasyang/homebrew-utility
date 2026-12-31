@@ -1,6 +1,6 @@
 cask "animeko@alpha" do
-  version "6.5.1"
-  sha256 "2e0497721ee0090365422ab6996485ca237a402ed1554e2323f25763a50d9662"
+  version "6.6.0-beta01"
+  sha256 "e83f41a6f7f630f346559c0d2901dff79a98b703c10cad314d201455964a0629"
 
   url "https://d2.myani.org/v#{version}/ani-#{version}-macos-aarch64.dmg"
   name "Animeko"
@@ -17,7 +17,7 @@ cask "animeko@alpha" do
   auto_updates true
   conflicts_with cask: "animeko"
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on macos: :ventura
 
   app "Ani.app"
 
