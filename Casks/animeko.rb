@@ -3,8 +3,8 @@ cask "animeko" do
   extension = on_arch_conditional arm: "dmg", intel: "zip"
 
   on_arm do
-    version "6.5.1"
-    sha256 "2e0497721ee0090365422ab6996485ca237a402ed1554e2323f25763a50d9662"
+    version "6.5.2"
+    sha256 "d3898b1477df0739a62731481402e51bc66d54db5f444815eee3f08aa581a9ee"
     livecheck do
       url "https://danmaku-cn.myani.org/v1/updates/latest?releaseClass=stable"
       strategy :json do |json|
